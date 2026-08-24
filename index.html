@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>六十日柱 · 人性画像</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Noto Serif SC', serif; background: #0a0a0f; color: #e8e4dc; min-height: 100vh; }
+.hero { position: relative; height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.particles { position: absolute; inset: 0; z-index: 0; }
+.particle { position: absolute; border-radius: 50%; opacity: .5; animation: float 8s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) scale(1); opacity: .3; } 50% { transform: translateY(-25px) scale(1.15); opacity: .7; } }
+.title { font-size: 3rem; font-weight: 700; z-index: 1; background: linear-gradient(135deg, #c9a84c, #e8d5a3, #c9a84c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 40px rgba(201,168,76,.3); letter-spacing: .15em; }
+.subtitle { font-size: 1.1rem; color: #8a8278; z-index: 1; margin-top: .5rem; letter-spacing: .3em; }
+.yin-yang { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(90deg, #1a1a2e 50%, #e8e4dc 50%); position: relative; margin-top: 1rem; z-index: 1; animation: rotate 20s linear infinite; box-shadow: 0 0 30px rgba(201,168,76,.2); }
+.yin-yang::before { content: ''; position: absolute; width: 35px; height: 35px; background: #1a1a2e; top: 0; left: 17.5px; border-radius: 50%; box-shadow: 0 35px 0 #e8e4dc; }
+.yin-yang::after { content: ''; position: absolute; width: 10px; height: 10px; background: #e8e4dc; top: 12px; left: 30px; border-radius: 50%; box-shadow: 0 35px 0 #1a1a2e; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.search-bar { display: flex; justify-content: center; padding: 1.5rem; gap: .5rem; }
+.search-input { padding: .6rem 1.2rem; border: 1px solid #3a3530; background: rgba(20,20,28,.8); color: #e8e4dc; border-radius: 20px; font-size: .9rem; width: 300px; font-family: inherit; outline: none; }
+.search-input:focus { border-color: #c9a84c; box-shadow: 0 0 15px rgba(201,168,76,.15); }
+.search-btn { padding: .6rem 1.2rem; border: 1px solid #c9a84c; background: rgba(201,168,76,.1); color: #c9a84c; border-radius: 20px; cursor: pointer; font-family: inherit; transition: all .3s; }
+.search-btn:hover { background: rgba(201,168,76,.2); }
+.filter-bar { display: flex; justify-content: center; gap: .6rem; padding: 0 1rem 1.5rem; flex-wrap: wrap; }
+.filter-btn { padding: .4rem 1rem; border: 1px solid #3a3530; background: rgba(20,20,28,.8); color: #8a8278; border-radius: 20px; cursor: pointer; font-size: .8rem; transition: all .3s; font-family: inherit; }
+.filter-btn:hover, .filter-btn.active { border-color: #c9a84c; color: #c9a84c; background: rgba(201,168,76,.1); }
+.gan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; padding: 0 2rem 3rem; max-width: 1400px; margin: 0 auto; }
+.gan-card { background: linear-gradient(145deg, rgba(20,20,28,.95), rgba(15,15,22,.98)); border: 1px solid #2a2520; border-radius: 16px; padding: 1.8rem; cursor: pointer; transition: all .4s cubic-bezier(.4,0,.2,1); position: relative; overflow: hidden; text-decoration: none; display: block; }
+.gan-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); opacity: 0; transition: opacity .3s; }
+.gan-card:hover::before { opacity: 1; }
+.gan-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,.4), 0 0 20px var(--glow); }
+.gan-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.gan-symbol { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; background: var(--bg); color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 15px var(--glow); }
+.gan-title { font-size: 1.3rem; font-weight: 600; color: #e8e4dc; }
+.gan-sub { font-size: .8rem; color: #6a6560; margin-top: .2rem; }
+.gan-desc { font-size: .9rem; color: #9a9588; line-height: 1.6; }
+.gan-count { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.05); font-size: .75rem; color: #c9a84c; }
+.footer { text-align: center; padding: 2rem; color: #4a4540; font-size: .8rem; letter-spacing: .2em; }
+.no-result { text-align: center; padding: 3rem; color: #6a6560; font-size: 1rem; display: none; }
+</style></head><body>
+<div class="hero">
+  <div class="particles" id="particles"></div>
+  <h1 class="title">六十日柱 · 人性画像</h1>
+  <p class="subtitle">天干为骨 · 地支为肉 · 日柱为魂 · 拿捏为用</p>
+  <div class="yin-yang"></div>
+</div>
+<div class="search-bar">
+  <input type="text" class="search-input" id="searchInput" placeholder="搜索日柱（如：壬午、甲子）">
+  <button class="search-btn" id="searchBtn">搜索</button>
+</div>
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="wood">木</button>
+  <button class="filter-btn" data-filter="fire">火</button>
+  <button class="filter-btn" data-filter="earth">土</button>
+  <button class="filter-btn" data-filter="metal">金</button>
+  <button class="filter-btn" data-filter="water">水</button>
+  <!-- <button class="filter-btn" data-filter="yang">阳干</button>
+  <button class="filter-btn" data-filter="yin">阴干</button> -->
+</div>
+<div class="gan-grid" id="ganGrid"></div>
+<div class="no-result" id="noResult">未找到匹配的日柱</div>
+<div class="footer"><p>天干为骨 · 地支为肉 · 日柱为魂 · 拿捏为用</p></div>
+<script>
+const ganData = [
+  {name:"甲",yin:"阳",element:"wood",accent:"#6ab07a",glow:"rgba(106,176,122,.3)",bg:"#4a7c5920",cn:"木",desc:"参天大树，正直担当",count:"甲子、甲寅、甲辰、甲午、甲申、甲戌"},
+  {name:"乙",yin:"阴",element:"wood",accent:"#7ac08a",glow:"rgba(122,192,138,.3)",bg:"#5a8c6920",cn:"木",desc:"藤蔓花草，柔韧周旋",count:"乙丑、乙卯、乙巳、乙未、乙酉、乙亥"},
+  {name:"丙",yin:"阳",element:"fire",accent:"#e87a58",glow:"rgba(232,122,88,.3)",bg:"#c45c3a20",cn:"火",desc:"太阳烈日，光芒万丈",count:"丙子、丙寅、丙辰、丙午、丙申、丙戌"},
+  {name:"丁",yin:"阴",element:"fire",accent:"#f88a68",glow:"rgba(248,138,104,.3)",bg:"#d46c4a20",cn:"火",desc:"烛光灯火，细腻专注",count:"丁丑、丁卯、丁巳、丁未、丁酉、丁亥"},
+  {name:"戊",yin:"阳",element:"earth",accent:"#aa9a6a",glow:"rgba(170,154,106,.3)",bg:"#8a7a4a20",cn:"土",desc:"高山大地，稳重踏实",count:"戊子、戊寅、戊辰、戊午、戊申、戊戌"},
+  {name:"己",yin:"阴",element:"earth",accent:"#baaa7a",glow:"rgba(186,170,122,.3)",bg:"#9a8a5a20",cn:"土",desc:"田园湿土，包容协调",count:"己丑、己卯、己巳、己未、己酉、己亥"},
+  {name:"庚",yin:"阳",element:"metal",accent:"#9aaaba",glow:"rgba(154,170,186,.3)",bg:"#7a8a9a20",cn:"金",desc:"刀剑钢铁，刚毅果断",count:"庚子、庚寅、庚辰、庚午、庚申、庚戌"},
+  {name:"辛",yin:"阴",element:"metal",accent:"#aaba8a",glow:"rgba(170,186,170,.3)",bg:"#8a9aaa20",cn:"金",desc:"珠玉首饰，精致完美",count:"辛丑、辛卯、辛巳、辛未、辛酉、辛亥"},
+  {name:"壬",yin:"阳",element:"water",accent:"#6a8aaa",glow:"rgba(106,138,170,.3)",bg:"#4a6a8a20",cn:"水",desc:"江河大海，气势磅礴",count:"壬子、壬寅、壬辰、壬午、壬申、壬戌"},
+  {name:"癸",yin:"阴",element:"water",accent:"#7a9aba",glow:"rgba(122,154,186,.3)",bg:"#5a7a9a20",cn:"水",desc:"雨露暗流，谋略深远",count:"癸丑、癸卯、癸巳、癸未、癸酉、癸亥"},
+];
+
+function createParticles() {
+  const c = document.getElementById('particles');
+  const colors = ['#c9a84c', '#6ab07a', '#e87a58', '#6a8aaa', '#aa9a6a'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div'); p.className = 'particle';
+    const s = Math.random() * 5 + 2; p.style.width = s + 'px'; p.style.height = s + 'px';
+    p.style.left = Math.random() * 100 + '%'; p.style.top = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    c.appendChild(p);
+  }
+}
+
+function renderGan(filter = 'all', search = '') {
+  const grid = document.getElementById('ganGrid');
+  const noResult = document.getElementById('noResult');
+  grid.innerHTML = '';
+
+  let filtered = ganData;
+  if (search) {
+    filtered = filtered.filter(g => g.count.includes(search) || g.name === search);
+  }
+  if (filter !== 'all') {
+    filtered = filtered.filter(g => g.element === filter || g.yin === filter);
+  }
+
+  if (filtered.length === 0) {
+    noResult.style.display = 'block';
+    return;
+  }
+  noResult.style.display = 'none';
+
+  filtered.forEach(g => {
+    const card = document.createElement('a');
+    card.className = 'gan-card';
+    card.href = g.name + '.html';
+    card.style.setProperty('--accent', g.accent);
+    card.style.setProperty('--bg', g.bg);
+    card.style.setProperty('--glow', g.glow);
+    card.innerHTML = `<div class="gan-header"><div class="gan-symbol">${g.name}</div><div><div class="gan-title">${g.name}日柱 · ${g.yin}${g.cn}</div><div class="gan-sub">${g.desc}</div></div></div><div class="gan-desc">${g.cn}天干系列，共6个日柱。点击下方查看每个日柱的详细人性画像、弱点分析、拿捏话术。</div><div class="gan-count">${g.count}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+createParticles();
+renderGan();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const search = document.getElementById('searchInput').value.trim();
+    renderGan(btn.dataset.filter, search);
+  });
+});
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const search = document.getElementById('searchInput').value.trim();
+  const active = document.querySelector('.filter-btn.active');
+  renderGan(active ? active.dataset.filter : 'all', search);
+});
+
+document.getElementById('searchInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') {
+    const search = document.getElementById('searchInput').value.trim();
+    const active = document.querySelector('.filter-btn.active');
+    renderGan(active ? active.dataset.filter : 'all', search);
+  }
+});
+</script></body></html>

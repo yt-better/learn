@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>庚日柱 · 人性画像</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Serif SC',serif;background:#0a0a0f;color:#e8e4dc;min-height:100vh;overflow-x:hidden}
+.hero{position:relative;height:35vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.particles{position:absolute;inset:0;z-index:0}
+.particle{position:absolute;border-radius:50%;opacity:.5;animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)scale(1);opacity:.3}50%{transform:translateY(-25px)scale(1.15);opacity:.7}}
+.title{font-size:2.8rem;font-weight:700;z-index:1;color:#9aaaba;text-shadow:0 0 30px rgba(154,170,186,0.3);letter-spacing:.15em}
+.subtitle{font-size:1rem;color:#8a8278;z-index:1;margin-top:.4rem;letter-spacing:.2em}
+.gan-badge{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;background:#7a8a9a20;color:#9aaaba;border:2px solid #9aaaba;box-shadow:0 0 20px rgba(154,170,186,0.3);margin-top:.8rem;z-index:1}
+.nav-bar{display:flex;justify-content:center;gap:.4rem;padding:1rem;flex-wrap:wrap;background:rgba(10,10,15,.8);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.nav-btn{padding:.4rem .8rem;border:1px solid #2a2520;background:rgba(20,20,28,.8);color:#6a6560;border-radius:16px;cursor:pointer;font-size:.8rem;transition:all .3s;font-family:inherit;text-decoration:none}
+.nav-btn:hover,.nav-btn.active{border-color:#9aaaba;color:#9aaaba;background:#7a8a9a20}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;padding:1.5rem;max-width:1400px;margin:0 auto}
+.card{background:linear-gradient(145deg,rgba(20,20,28,.95),rgba(15,15,22,.98));border:1px solid #2a2520;border-radius:14px;padding:1.4rem;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 35px rgba(0,0,0,.4),0 0 18px var(--glow)}
+.card-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.card-symbol{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;background:var(--bg);color:var(--accent);border:2px solid var(--accent);box-shadow:0 0 12px var(--glow)}
+.card-title{font-size:1.1rem;font-weight:600}
+.card-sub{font-size:.75rem;color:#6a6560;margin-top:.15rem}
+.card-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin:.6rem 0}
+.tag{padding:.15rem .5rem;border-radius:8px;font-size:.65rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tag.highlight{border-color:var(--accent);color:var(--accent)}
+.card-desc{font-size:.82rem;color:#9a9588;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-weakness{margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.05)}
+.weakness-label{font-size:.7rem;color:#c9a84c;margin-bottom:.2rem}
+.weakness-text{font-size:.78rem;color:#b0aba0}
+.detail-panel{position:fixed;inset:0;background:rgba(5,5,8,.94);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto}
+.detail-panel.active{display:flex}
+.detail-content{max-width:700px;width:100%;background:linear-gradient(145deg,#14141c,#0f0f16);border:1px solid #3a3530;border-radius:18px;padding:2.5rem;position:relative;animation:slideUp .4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.close-btn{position:absolute;top:1.2rem;right:1.2rem;width:36px;height:36px;border-radius:50%;border:1px solid #3a3530;background:rgba(20,20,28,.8);color:#8a8278;font-size:1.1rem;cursor:pointer;transition:all .3s}
+.close-btn:hover{border-color:#9aaaba;color:#9aaaba}
+.detail-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.8rem}
+.detail-symbol{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;background:#7a8a9a20;color:#9aaaba;border:3px solid #9aaaba;box-shadow:0 0 25px rgba(154,170,186,0.3)}
+.detail-title h2{font-size:1.6rem;margin-bottom:.2rem}
+.detail-title p{color:#6a6560;font-size:.9rem}
+.detail-section{margin-bottom:1.5rem}
+.detail-section h3{font-size:.95rem;color:#c9a84c;margin-bottom:.6rem;padding-bottom:.3rem;border-bottom:1px solid rgba(201,168,76,.2)}
+.detail-section p,.detail-section li{color:#b0aba0;line-height:1.7;font-size:.9rem}
+.detail-section ul{padding-left:1.2rem}
+.detail-section li{margin-bottom:.3rem}
+.gauge-bar{display:flex;align-items:center;gap:.8rem;margin:.5rem 0}
+.gauge-label{width:70px;font-size:.8rem;color:#8a8278}
+.gauge-track{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:4px;background:#9aaaba;transition:width .8s ease}
+.footer{text-align:center;padding:2rem;color:#4a4540;font-size:.8rem;letter-spacing:.2em}
+@media(max-width:768px){.title{font-size:2rem}.cards-grid{grid-template-columns:1fr;padding:1rem}.detail-content{padding:1.5rem}}
+</style></head><body>
+<div class="hero"><div class="particles" id="particles"></div><h1 class="title">庚日柱 · 阳金</h1><p class="subtitle">刀剑钢铁，刚毅果断</p><div class="gan-badge">庚</div></div>
+<div class="nav-bar"><a href="index.html" class="nav-btn">🏠 首页</a><a href="甲.html" class="nav-btn">甲</a><a href="乙.html" class="nav-btn">乙</a><a href="丙.html" class="nav-btn">丙</a><a href="丁.html" class="nav-btn">丁</a><a href="戊.html" class="nav-btn">戊</a><a href="己.html" class="nav-btn">己</a><a href="庚.html" class="nav-btn active">庚</a><a href="辛.html" class="nav-btn">辛</a><a href="壬.html" class="nav-btn">壬</a><a href="癸.html" class="nav-btn">癸</a></div>
+<div class="cards-grid"><div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(0)">
+<div class="card-header"><div class="card-symbol">庚子</div><div><div class="card-title">庚金坐子水 · 伤官</div><div class="card-sub">壁上土 · 金干子支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干子支</span><span class="tag">内耗 75%</span></div>
+<div class="card-desc">庚金刀剑，子水伤官。聪明绝顶，才华横溢。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷，才华被掩。</div></div>
+</div>
+<div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(1)">
+<div class="card-header"><div class="card-symbol">庚寅</div><div><div class="card-title">庚金坐寅木 · 偏财</div><div class="card-sub">松柏木 · 金干寅支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干寅支</span><span class="tag">内耗 70%</span></div>
+<div class="card-desc">庚金刀剑，寅木偏财。有魄力，敢冒险。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷，冲动，财来财去。</div></div>
+</div>
+<div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(2)">
+<div class="card-header"><div class="card-symbol">庚辰</div><div><div class="card-title">庚金坐辰土 · 偏印</div><div class="card-sub">白蜡金 · 金干辰支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干辰支</span><span class="tag">内耗 70%</span></div>
+<div class="card-desc">庚金刀剑，辰土养金。刚毅果断，有正义感。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷，才华被掩。</div></div>
+</div>
+<div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(3)">
+<div class="card-header"><div class="card-symbol">庚午</div><div><div class="card-title">庚金坐午火 · 正官</div><div class="card-sub">路旁土 · 金干午支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干午支</span><span class="tag">内耗 50%</span></div>
+<div class="card-desc">庚金刀剑，午火锻炼。刚毅果断，有正义感。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷无情，过于刚硬。</div></div>
+</div>
+<div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(4)">
+<div class="card-header"><div class="card-symbol">庚申</div><div><div class="card-title">庚金坐申金 · 比肩</div><div class="card-sub">石榴木 · 金干申支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干申支</span><span class="tag">内耗 80%</span></div>
+<div class="card-desc">庚金刀剑，申金比肩。刚毅到极致，锋利无比。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷到极致，刚极易折。</div></div>
+</div>
+<div class="card" style="--accent:#9aaaba;--bg:#7a8a9a20;--glow:rgba(154,170,186,0.3)" onclick="showDetail(5)">
+<div class="card-header"><div class="card-symbol">庚戌</div><div><div class="card-title">庚金坐戌土 · 偏印</div><div class="card-sub">钗钏金 · 金干戌支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#9aaaba;border-color:#9aaaba">金干戌支</span><span class="tag">内耗 75%</span></div>
+<div class="card-desc">庚金刀剑，戌土偏印。刚毅有才华，土生金。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">冷酷，锋芒被掩。</div></div>
+</div>
+</div>
+<div class="detail-panel" id="detailPanel"><div class="detail-content" id="detailContent"></div><button class="close-btn" id="closeBtn">✕</button></div>
+<div class="footer"><p>天干为骨 · 地支为肉 · 日柱为魂 · 拿捏为用</p></div>
+<script>
+const detailData=[{name:'庚子',title:'庚金坐子水 · 伤官',nayin:'壁上土',desc:'庚金刀剑，子水伤官。聪明绝顶，才华横溢。',weakness:'冷酷，才华被掩。',past:'曾经锋利过，但觉得被埋没。',future:'怕永远被埋没，怕刀钝了。',insecurity:'埋没型内耗。',handle:'「我看到了你的锋利」',traits:{'聪明':100, '才华':90, '被看见':30, '冷酷':80, '内耗':75}},
+{name:'庚寅',title:'庚金坐寅木 · 偏财',nayin:'松柏木',desc:'庚金刀剑，寅木偏财。有魄力，敢冒险。',weakness:'冷酷，冲动，财来财去。',past:'曾经冒险过，赢过。',future:'怕输，怕财去。',insecurity:'冒险型内耗。',handle:'「你是最锋利的」',traits:{'魄力':95, '冷酷':80, '财运':75, '守财':25, '内耗':70}},
+{name:'庚辰',title:'庚金坐辰土 · 偏印',nayin:'白蜡金',desc:'庚金刀剑，辰土养金。刚毅果断，有正义感。',weakness:'冷酷，才华被掩。',past:'曾经锋利过，但觉得被埋没。',future:'怕永远被埋没。',insecurity:'埋没型内耗。',handle:'「我看到了你的锋利」',traits:{'刚毅':95, '才华':80, '被看见':30, '冷酷':80, '内耗':70}},
+{name:'庚午',title:'庚金坐午火 · 正官',nayin:'路旁土',desc:'庚金刀剑，午火锻炼。刚毅果断，有正义感。',weakness:'冷酷无情，过于刚硬。',past:'曾经硬刚过，赢过。',future:'怕软，怕输，怕被人说怂。',insecurity:'死要面子活受罪。',handle:'「这事只有硬刚才能赢」',traits:{'刚毅':95, '冷酷':80, '正义':85, '柔韧':15, '内耗':50}},
+{name:'庚申',title:'庚金坐申金 · 比肩',nayin:'石榴木',desc:'庚金刀剑，申金比肩。刚毅到极致，锋利无比。',weakness:'冷酷到极致，刚极易折。',past:'曾经硬刚过极致，赢过，也折过。',future:'怕折，怕刀断了。',insecurity:'折断型内耗。',handle:'「你是最锋利的」',traits:{'刚毅':100, '冷酷':90, '锋利':100, '柔韧':5, '内耗':80}},
+{name:'庚戌',title:'庚金坐戌土 · 偏印',nayin:'钗钏金',desc:'庚金刀剑，戌土偏印。刚毅有才华，土生金。',weakness:'冷酷，锋芒被掩。',past:'曾经锋利过，但觉得被埋没。',future:'怕永远被埋没。',insecurity:'埋没型内耗。',handle:'「我看到了你的锋利」',traits:{'刚毅':95, '才华':80, '被看见':30, '冷酷':80, '内耗':75}}
+];
+function createParticles(){const c=document.getElementById('particles');const colors=['#9aaaba','#c9a84c'];for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*5+2;p.style.width=s+'px';p.style.height=s+'px';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDelay=Math.random()*8+'s';p.style.animationDuration=(Math.random()*6+6)+'s';c.appendChild(p)}}
+function showDetail(idx){const t=detailData[idx];const panel=document.getElementById('detailPanel');const content=document.getElementById('detailContent');const traitBars=Object.entries(t.traits).map(([k,v])=>`<div class="gauge-bar"><div class="gauge-label">${k}</div><div class="gauge-track"><div class="gauge-fill" style="width:${v}%"></div></div><div style="width:36px;text-align:right;color:#9aaaba;font-size:.8rem">${v}</div></div>`).join('');content.innerHTML=`<div class="detail-header"><div class="detail-symbol">${t.name}</div><div class="detail-title"><h2>${t.title}</h2><p>${t.nayin}</p></div></div><div class="detail-section"><h3>本性画像</h3><p>${t.desc}</p></div><div class="detail-section"><h3>能力维度</h3>${traitBars}</div><div class="detail-section"><h3>过去 · 执念</h3><p>${t.past}</p></div><div class="detail-section"><h3>未来 · 恐惧</h3><p>${t.future}</p></div><div class="detail-section"><h3>安全感缺口</h3><p>${t.insecurity}</p></div><div class="detail-section"><h3>拿捏话术</h3><p style="color:#9aaaba;font-size:1.05rem;font-weight:500">${t.handle}</p></div><div class="detail-section"><h3>人性操控指南</h3><ul><li><strong>核心痛点：</strong>${t.weakness}</li><li><strong>给什么：</strong>${t.insecurity.includes('慌')||t.insecurity.includes('强')?'舞台、话语权、追随者':t.insecurity.includes('孤')||t.insecurity.includes('附')||t.insecurity.includes('靠')?'陪伴、依靠、被需要感':t.insecurity.includes('暗')||t.insecurity.includes('淡')||t.insecurity.includes('埋')||t.insecurity.includes('掩')?'聚光灯、赞美、被看见':t.insecurity.includes('疑')||t.insecurity.includes('碎')||t.insecurity.includes('灭')?'确定性、重复承诺、安全感':t.insecurity.includes('困')||t.insecurity.includes('由')||t.insecurity.includes('泛滥')?'自由、选择、退路':'默契、不点破、共谋感'}</li><li><strong>不给什么：</strong>${t.name.startsWith('甲')?'否定、边缘化、让其当配角':t.name.startsWith('乙')?'抛弃、让其独立、断其依靠':t.name.startsWith('丙')?'无视、冷落、不给舞台':t.name.startsWith('丁')?'变化、模糊、失信、背叛':t.name.startsWith('戊')?'新流程、突变、打破规矩':t.name.startsWith('己')?'揭穿、公开透明、逼其表态':t.name.startsWith('庚')?'妥协、认怂、说其软':t.name.startsWith('辛')?'批评、粗糙、当众出丑':t.name.startsWith('壬')?'唯一选项、死规矩、困住':'公开、审计、见光、逼其暴露'}</li></ul></div>`;panel.classList.add('active');document.body.style.overflow='hidden'}
+function closeDetail(){document.getElementById('detailPanel').classList.remove('active');document.body.style.overflow=''}
+createParticles();document.getElementById('closeBtn').addEventListener('click',closeDetail);document.getElementById('detailPanel').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDetail()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+</script></body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>丁日柱 · 人性画像</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Serif SC',serif;background:#0a0a0f;color:#e8e4dc;min-height:100vh;overflow-x:hidden}
+.hero{position:relative;height:35vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.particles{position:absolute;inset:0;z-index:0}
+.particle{position:absolute;border-radius:50%;opacity:.5;animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)scale(1);opacity:.3}50%{transform:translateY(-25px)scale(1.15);opacity:.7}}
+.title{font-size:2.8rem;font-weight:700;z-index:1;color:#e87a58;text-shadow:0 0 30px rgba(232,122,88,0.3);letter-spacing:.15em}
+.subtitle{font-size:1rem;color:#8a8278;z-index:1;margin-top:.4rem;letter-spacing:.2em}
+.gan-badge{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;background:#c45c3a20;color:#e87a58;border:2px solid #e87a58;box-shadow:0 0 20px rgba(232,122,88,0.3);margin-top:.8rem;z-index:1}
+.nav-bar{display:flex;justify-content:center;gap:.4rem;padding:1rem;flex-wrap:wrap;background:rgba(10,10,15,.8);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.nav-btn{padding:.4rem .8rem;border:1px solid #2a2520;background:rgba(20,20,28,.8);color:#6a6560;border-radius:16px;cursor:pointer;font-size:.8rem;transition:all .3s;font-family:inherit;text-decoration:none}
+.nav-btn:hover,.nav-btn.active{border-color:#e87a58;color:#e87a58;background:#c45c3a20}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;padding:1.5rem;max-width:1400px;margin:0 auto}
+.card{background:linear-gradient(145deg,rgba(20,20,28,.95),rgba(15,15,22,.98));border:1px solid #2a2520;border-radius:14px;padding:1.4rem;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 35px rgba(0,0,0,.4),0 0 18px var(--glow)}
+.card-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.card-symbol{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;background:var(--bg);color:var(--accent);border:2px solid var(--accent);box-shadow:0 0 12px var(--glow)}
+.card-title{font-size:1.1rem;font-weight:600}
+.card-sub{font-size:.75rem;color:#6a6560;margin-top:.15rem}
+.card-tags{display:flex;gap:.3rem;flex-wrap:wrap;margin:.6rem 0}
+.tag{padding:.15rem .5rem;border-radius:8px;font-size:.65rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tag.highlight{border-color:var(--accent);color:var(--accent)}
+.card-desc{font-size:.82rem;color:#9a9588;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-weakness{margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.05)}
+.weakness-label{font-size:.7rem;color:#c9a84c;margin-bottom:.2rem}
+.weakness-text{font-size:.78rem;color:#b0aba0}
+.detail-panel{position:fixed;inset:0;background:rgba(5,5,8,.94);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:1.5rem;overflow-y:auto}
+.detail-panel.active{display:flex}
+.detail-content{max-width:700px;width:100%;background:linear-gradient(145deg,#14141c,#0f0f16);border:1px solid #3a3530;border-radius:18px;padding:2.5rem;position:relative;animation:slideUp .4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.close-btn{position:absolute;top:1.2rem;right:1.2rem;width:36px;height:36px;border-radius:50%;border:1px solid #3a3530;background:rgba(20,20,28,.8);color:#8a8278;font-size:1.1rem;cursor:pointer;transition:all .3s}
+.close-btn:hover{border-color:#e87a58;color:#e87a58}
+.detail-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.8rem}
+.detail-symbol{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;background:#c45c3a20;color:#e87a58;border:3px solid #e87a58;box-shadow:0 0 25px rgba(232,122,88,0.3)}
+.detail-title h2{font-size:1.6rem;margin-bottom:.2rem}
+.detail-title p{color:#6a6560;font-size:.9rem}
+.detail-section{margin-bottom:1.5rem}
+.detail-section h3{font-size:.95rem;color:#c9a84c;margin-bottom:.6rem;padding-bottom:.3rem;border-bottom:1px solid rgba(201,168,76,.2)}
+.detail-section p,.detail-section li{color:#b0aba0;line-height:1.7;font-size:.9rem}
+.detail-section ul{padding-left:1.2rem}
+.detail-section li{margin-bottom:.3rem}
+.gauge-bar{display:flex;align-items:center;gap:.8rem;margin:.5rem 0}
+.gauge-label{width:70px;font-size:.8rem;color:#8a8278}
+.gauge-track{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:4px;background:#e87a58;transition:width .8s ease}
+.footer{text-align:center;padding:2rem;color:#4a4540;font-size:.8rem;letter-spacing:.2em}
+@media(max-width:768px){.title{font-size:2rem}.cards-grid{grid-template-columns:1fr;padding:1rem}.detail-content{padding:1.5rem}}
+</style></head><body>
+<div class="hero"><div class="particles" id="particles"></div><h1 class="title">丁日柱 · 阴火</h1><p class="subtitle">烛光灯火，细腻专注</p><div class="gan-badge">丁</div></div>
+<div class="nav-bar"><a href="index.html" class="nav-btn">🏠 首页</a><a href="甲.html" class="nav-btn">甲</a><a href="乙.html" class="nav-btn">乙</a><a href="丙.html" class="nav-btn">丙</a><a href="丁.html" class="nav-btn active">丁</a><a href="戊.html" class="nav-btn">戊</a><a href="己.html" class="nav-btn">己</a><a href="庚.html" class="nav-btn">庚</a><a href="辛.html" class="nav-btn">辛</a><a href="壬.html" class="nav-btn">壬</a><a href="癸.html" class="nav-btn">癸</a></div>
+<div class="cards-grid"><div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(0)">
+<div class="card-header"><div class="card-symbol">丁丑</div><div><div class="card-title">丁火坐丑土 · 食神</div><div class="card-sub">涧下水 · 火干丑支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干丑支</span><span class="tag">内耗 90%</span></div>
+<div class="card-desc">丁火烛光，丑土寒湿。心思细腻，专注持久。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">多疑内耗，光芒被掩。</div></div>
+</div>
+<div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(1)">
+<div class="card-header"><div class="card-symbol">丁卯</div><div><div class="card-title">丁火坐卯木 · 偏印</div><div class="card-sub">炉中火 · 火干卯支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干卯支</span><span class="tag">内耗 100%</span></div>
+<div class="card-desc">丁火烛光，卯木为灯芯。心思细腻，专注持久。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">疑神疑鬼，玻璃心，信任崩塌就完。</div></div>
+</div>
+<div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(2)">
+<div class="card-header"><div class="card-symbol">丁巳</div><div><div class="card-title">丁火坐巳火 · 羊刃</div><div class="card-sub">沙中土 · 火干巳支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干巳支</span><span class="tag">内耗 100%</span></div>
+<div class="card-desc">丁火烛光，巳火羊刃。专注到极致。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">多疑到极致，易自焚。</div></div>
+</div>
+<div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(3)">
+<div class="card-header"><div class="card-symbol">丁未</div><div><div class="card-title">丁火坐未土 · 食神</div><div class="card-sub">天河水 · 火干未支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干未支</span><span class="tag">内耗 95%</span></div>
+<div class="card-desc">丁火烛光，未土食神。专注细腻，但土晦火。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">多疑，光芒被掩。</div></div>
+</div>
+<div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(4)">
+<div class="card-header"><div class="card-symbol">丁酉</div><div><div class="card-title">丁火坐酉金 · 偏财</div><div class="card-sub">山下火 · 火干酉支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干酉支</span><span class="tag">内耗 95%</span></div>
+<div class="card-desc">丁火烛光，酉金偏财。专注细腻，有财运。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">多疑，财来财去。</div></div>
+</div>
+<div class="card" style="--accent:#e87a58;--bg:#c45c3a20;--glow:rgba(232,122,88,0.3)" onclick="showDetail(5)">
+<div class="card-header"><div class="card-symbol">丁亥</div><div><div class="card-title">丁火坐亥水 · 正官</div><div class="card-sub">屋上土 · 火干亥支</div></div></div>
+<div class="card-tags"><span class="tag highlight" style="color:#e87a58;border-color:#e87a58">火干亥支</span><span class="tag">内耗 95%</span></div>
+<div class="card-desc">丁火烛光，亥水正官。水火既济，聪明有官运。</div>
+<div class="card-weakness"><div class="weakness-label">核心弱点</div><div class="weakness-text">多疑，压力大，水火不容。</div></div>
+</div>
+</div>
+<div class="detail-panel" id="detailPanel"><div class="detail-content" id="detailContent"></div><button class="close-btn" id="closeBtn">✕</button></div>
+<div class="footer"><p>天干为骨 · 地支为肉 · 日柱为魂 · 拿捏为用</p></div>
+<script>
+const detailData=[{name:'丁丑',title:'丁火坐丑土 · 食神',nayin:'涧下水',desc:'丁火烛光，丑土寒湿。心思细腻，专注持久。',weakness:'多疑内耗，光芒被掩。',past:'曾经努力过，但总觉得被忽视。',future:'怕永远不被看见。',insecurity:'烛光型内耗。',handle:'「我看到了你的努力」',traits:{'专注':90, '细腻':95, '被看见':20, '坚持':85, '内耗':90}},
+{name:'丁卯',title:'丁火坐卯木 · 偏印',nayin:'炉中火',desc:'丁火烛光，卯木为灯芯。心思细腻，专注持久。',weakness:'疑神疑鬼，玻璃心，信任崩塌就完。',past:'曾经被背叛过，每一个细节都刻进DNA。',future:'怕再被捅刀，怕信任错付。',insecurity:'想太多，一件小事复盘八百遍，自我凌迟。',handle:'「我永远不会背叛你」（重复+细节）',traits:{'专注':95, '敏感':100, '多疑':95, '信任':20, '内耗':100}},
+{name:'丁巳',title:'丁火坐巳火 · 羊刃',nayin:'沙中土',desc:'丁火烛光，巳火羊刃。专注到极致。',weakness:'多疑到极致，易自焚。',past:'曾经专注到极致。',future:'怕自焚，怕烛光灭了。',insecurity:'自焚型内耗。',handle:'「你可以放松」',traits:{'专注':100, '偏执':95, '持久':20, '放松':10, '内耗':100}},
+{name:'丁未',title:'丁火坐未土 · 食神',nayin:'天河水',desc:'丁火烛光，未土食神。专注细腻，但土晦火。',weakness:'多疑，光芒被掩。',past:'曾经努力过，但总觉得被忽视。',future:'怕永远不被看见。',insecurity:'忽视型内耗。',handle:'「我看到了你的努力」',traits:{'专注':90, '细腻':95, '被看见':20, '坚持':85, '内耗':95}},
+{name:'丁酉',title:'丁火坐酉金 · 偏财',nayin:'山下火',desc:'丁火烛光，酉金偏财。专注细腻，有财运。',weakness:'多疑，财来财去。',past:'曾经专注过，但觉得被分散。',future:'怕专注白费。',insecurity:'分散型内耗。',handle:'「你的专注有价值」',traits:{'专注':95, '财运':70, '多疑':90, '被看见':25, '内耗':95}},
+{name:'丁亥',title:'丁火坐亥水 · 正官',nayin:'屋上土',desc:'丁火烛光，亥水正官。水火既济，聪明有官运。',weakness:'多疑，压力大，水火不容。',past:'曾经努力过，但觉得被浇灭。',future:'怕熄灭。',insecurity:'熄灭型内耗。',handle:'「你亮着」',traits:{'专注':90, '细腻':95, '被看见':25, '抗压':30, '内耗':95}}
+];
+function createParticles(){const c=document.getElementById('particles');const colors=['#e87a58','#c9a84c'];for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*5+2;p.style.width=s+'px';p.style.height=s+'px';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDelay=Math.random()*8+'s';p.style.animationDuration=(Math.random()*6+6)+'s';c.appendChild(p)}}
+function showDetail(idx){const t=detailData[idx];const panel=document.getElementById('detailPanel');const content=document.getElementById('detailContent');const traitBars=Object.entries(t.traits).map(([k,v])=>`<div class="gauge-bar"><div class="gauge-label">${k}</div><div class="gauge-track"><div class="gauge-fill" style="width:${v}%"></div></div><div style="width:36px;text-align:right;color:#e87a58;font-size:.8rem">${v}</div></div>`).join('');content.innerHTML=`<div class="detail-header"><div class="detail-symbol">${t.name}</div><div class="detail-title"><h2>${t.title}</h2><p>${t.nayin}</p></div></div><div class="detail-section"><h3>本性画像</h3><p>${t.desc}</p></div><div class="detail-section"><h3>能力维度</h3>${traitBars}</div><div class="detail-section"><h3>过去 · 执念</h3><p>${t.past}</p></div><div class="detail-section"><h3>未来 · 恐惧</h3><p>${t.future}</p></div><div class="detail-section"><h3>安全感缺口</h3><p>${t.insecurity}</p></div><div class="detail-section"><h3>拿捏话术</h3><p style="color:#e87a58;font-size:1.05rem;font-weight:500">${t.handle}</p></div><div class="detail-section"><h3>人性操控指南</h3><ul><li><strong>核心痛点：</strong>${t.weakness}</li><li><strong>给什么：</strong>${t.insecurity.includes('慌')||t.insecurity.includes('强')?'舞台、话语权、追随者':t.insecurity.includes('孤')||t.insecurity.includes('附')||t.insecurity.includes('靠')?'陪伴、依靠、被需要感':t.insecurity.includes('暗')||t.insecurity.includes('淡')||t.insecurity.includes('埋')||t.insecurity.includes('掩')?'聚光灯、赞美、被看见':t.insecurity.includes('疑')||t.insecurity.includes('碎')||t.insecurity.includes('灭')?'确定性、重复承诺、安全感':t.insecurity.includes('困')||t.insecurity.includes('由')||t.insecurity.includes('泛滥')?'自由、选择、退路':'默契、不点破、共谋感'}</li><li><strong>不给什么：</strong>${t.name.startsWith('甲')?'否定、边缘化、让其当配角':t.name.startsWith('乙')?'抛弃、让其独立、断其依靠':t.name.startsWith('丙')?'无视、冷落、不给舞台':t.name.startsWith('丁')?'变化、模糊、失信、背叛':t.name.startsWith('戊')?'新流程、突变、打破规矩':t.name.startsWith('己')?'揭穿、公开透明、逼其表态':t.name.startsWith('庚')?'妥协、认怂、说其软':t.name.startsWith('辛')?'批评、粗糙、当众出丑':t.name.startsWith('壬')?'唯一选项、死规矩、困住':'公开、审计、见光、逼其暴露'}</li></ul></div>`;panel.classList.add('active');document.body.style.overflow='hidden'}
+function closeDetail(){document.getElementById('detailPanel').classList.remove('active');document.body.style.overflow=''}
+createParticles();document.getElementById('closeBtn').addEventListener('click',closeDetail);document.getElementById('detailPanel').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDetail()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+</script></body></html>
